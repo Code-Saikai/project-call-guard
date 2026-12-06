@@ -1,0 +1,15 @@
+# マップ掲載用のプロジェクト情報
+# 項目の説明: https://github.com/saikai-local-code/map/blob/main/data/README.md
+
+id: call-guard
+name: 詐欺電話防止アプリ
+team: チーム名
+cohort: 2026
+status: developing
+category:
+  - welfare
+summary: 知らない番号・非通知・海外からの着信や、知らない相手との長い通話をスマホの画面で警告し、必要に応じて家族にも知らせる詐欺電話防止アプリ。
+area: 市内全域
+place: ""
+location: [129.68, 32.93]
+links: []

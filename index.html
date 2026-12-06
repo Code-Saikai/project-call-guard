@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>詐欺電話防止アプリ（デモ）｜Code SAIKAI</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>詐欺電話防止アプリ <small>デモ版</small></h1>
+      <p>知らない番号・非通知・海外からの着信や、知らない相手との長い通話を警告します。右のボタンで着信を試せます（実際の電話はかかりません）。</p>
+    </header>
+
+    <main class="layout">
+      <!-- スマホの画面 -->
+      <section class="phone-col">
+        <div class="phone">
+          <div class="notch"></div>
+          <div id="screen" class="screen"></div>
+        </div>
+        <div id="family" class="family" hidden></div>
+      </section>
+
+      <!-- 操作パネル -->
+      <section class="panel">
+        <div class="box">
+          <h2>着信を試す</h2>
+          <div id="scenarios" class="scenarios"></div>
+          <form id="custom" class="custom">
+            <input id="custom-number" placeholder="番号を入力（例: 070-0000-1234）" />
+            <button type="submit">この番号で着信</button>
+          </form>
+        </div>
+
+        <div class="box">
+          <h2>時間の早送り</h2>
+          <div class="speed" id="speed">
+            <label><input type="radio" name="speed" value="1" /> ×1（実際の速さ）</label>
+            <label><input type="radio" name="speed" value="10" /> ×10</label>
+            <label><input type="radio" name="speed" value="60" checked /> ×60（1秒で1分）</label>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2>警告までの時間（分）</h2>
+          <div class="settings">
+            <label>知らない相手・注意 <input type="number" min="1" id="s-caution" /></label>
+            <label>知らない相手・危険＋家族に通知 <input type="number" min="1" id="s-danger" /></label>
+            <label>長電話のお知らせ <input type="number" min="1" id="s-long" /></label>
+          </div>
+        </div>
+
+        <details class="box">
+          <summary><h2>電話帳・迷惑電話リスト</h2></summary>
+          <label class="ta">電話帳（1行に「名前,番号」）<textarea id="contacts" rows="4"></textarea></label>
+          <label class="ta">迷惑電話リスト（1行に1つ）<textarea id="blocklist" rows="2"></textarea></label>
+          <p class="sub">番号はすべて架空のものです。</p>
+        </details>
+
+        <div class="box">
+          <h2>通話の記録</h2>
+          <table class="history"><thead><tr><th>時刻</th><th>相手</th><th>判定</th><th>応答</th><th>通話</th></tr></thead><tbody id="history"></tbody></table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">Code SAIKAI ／ 画面の電話番号・名前はすべて架空のものです</footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

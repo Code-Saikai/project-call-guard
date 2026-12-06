@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 電話帳にある相手かどうかを調べる -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- 通話中かどうか（通話時間）を知る -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- 警告の通知を出す -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 通話中に経過時間を測り続けるための常駐サービス -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.AppCompat.DayNight">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 着信時に番号を受け取るサービス。利用者が「発信者番号・迷惑電話アプリ」として選ぶと動く -->
+        <service
+            android:name=".GuardScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
+        <!-- 通話中の経過時間を測るサービス -->
+        <service
+            android:name=".CallWatchService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="知らない相手との長い通話を検知して、詐欺被害を防ぐ警告を出すため" />
+        </service>
+    </application>
+</manifest>
